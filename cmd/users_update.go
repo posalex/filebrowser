@@ -61,6 +61,7 @@ options you want to change.`,
 			Sorting:               user.Sorting,
 			Commands:              user.Commands,
 			ShowDirectorySizes:    user.ShowDirectorySizes,
+		MobileView:            user.MobileView,
 		}
 
 		err = getUserDefaults(flags, &defaults, false)
@@ -77,6 +78,7 @@ options you want to change.`,
 		user.Commands = defaults.Commands
 		user.Sorting = defaults.Sorting
 		user.ShowDirectorySizes = defaults.ShowDirectorySizes
+		user.MobileView = defaults.MobileView
 		user.LockPassword, err = flags.GetBool("lockPassword")
 		if err != nil {
 			return err

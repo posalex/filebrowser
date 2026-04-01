@@ -24,6 +24,7 @@ interface SettingsDefaults {
   commands: any[];
   hideDotfiles: boolean;
   showDirectorySizes: boolean;
+  mobileView: boolean;
   dateFormat: boolean;
   aceEditorTheme: string;
 }

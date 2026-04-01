@@ -36,6 +36,7 @@ type User struct {
 	Rules                 []rules.Rule  `json:"rules"`
 	HideDotfiles          bool          `json:"hideDotfiles"`
 	ShowDirectorySizes    bool          `json:"showDirectorySizes"`
+	MobileView            bool          `json:"mobileView"`
 	DateFormat            bool          `json:"dateFormat"`
 	AceEditorTheme        string        `json:"aceEditorTheme"`
 }

@@ -165,7 +165,7 @@
         ref="listing"
         class="file-icons"
         data-clear-on-click="true"
-        :class="authStore.user?.viewMode ?? ''"
+        :class="[authStore.user?.viewMode ?? '', { 'mobile-view': isMobile && authStore.user?.mobileView }]"
         @click="handleEmptyAreaClick"
       >
         <div>
@@ -210,6 +210,34 @@
               </p>
             </div>
           </div>
+        </div>
+
+        <div
+          v-if="isMobile && authStore.user?.mobileView"
+          class="mobile-sort-chips"
+          data-clear-on-click="true"
+        >
+          <button
+            :class="{ active: nameSorted }"
+            @click="sort('name')"
+          >
+            {{ t("files.name") }}
+            <i v-if="nameSorted" class="material-icons">{{ nameIcon }}</i>
+          </button>
+          <button
+            :class="{ active: sizeSorted }"
+            @click="sort('size')"
+          >
+            {{ t("files.size") }}
+            <i v-if="sizeSorted" class="material-icons">{{ sizeIcon }}</i>
+          </button>
+          <button
+            :class="{ active: modifiedSorted }"
+            @click="sort('modified')"
+          >
+            {{ t("files.lastModified") }}
+            <i v-if="modifiedSorted" class="material-icons">{{ modifiedIcon }}</i>
+          </button>
         </div>
 
         <h2 data-clear-on-click="true" v-if="fileStore.req?.numDirs ?? false">

@@ -18,6 +18,7 @@ type UserDefaults struct {
 	Commands              []string          `json:"commands"`
 	HideDotfiles          bool              `json:"hideDotfiles"`
 	ShowDirectorySizes    bool              `json:"showDirectorySizes"`
+	MobileView            bool              `json:"mobileView"`
 	DateFormat            bool              `json:"dateFormat"`
 	AceEditorTheme        string            `json:"aceEditorTheme"`
 }
@@ -34,6 +35,7 @@ func (d *UserDefaults) Apply(u *users.User) {
 	u.Commands = d.Commands
 	u.HideDotfiles = d.HideDotfiles
 	u.ShowDirectorySizes = d.ShowDirectorySizes
+	u.MobileView = d.MobileView
 	u.DateFormat = d.DateFormat
 	u.AceEditorTheme = d.AceEditorTheme
 }

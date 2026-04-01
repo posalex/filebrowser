@@ -14,11 +14,110 @@
   body {
     padding-bottom: 5em;
   }
-  #listing.list .item .size {
+  #listing.list:not(.mobile-view) .item .size {
     display: none;
   }
-  #listing.list .item .name {
+  #listing.list:not(.mobile-view) .item .name {
     width: 60%;
+  }
+
+  /* Mobile sort chips */
+  #listing.list.mobile-view .mobile-sort-chips {
+    display: flex;
+    gap: 0.5em;
+    padding: 0.5em 1em;
+    background: var(--background);
+    border-bottom: 1px solid var(--borderPrimary);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #listing.list.mobile-view .mobile-sort-chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    padding: 0.4em 0.8em;
+    border-radius: 1em;
+    border: 1px solid var(--borderSecondary);
+    background: transparent;
+    color: var(--textPrimary);
+    font-size: 0.85em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  #listing.list.mobile-view .mobile-sort-chips button.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  #listing.list.mobile-view .mobile-sort-chips button i {
+    font-size: 1.1em !important;
+    margin: 0 !important;
+  }
+
+  /* Touch-optimized mobile card layout */
+  #listing.list.mobile-view .item.header {
+    display: none !important;
+  }
+
+  #listing.list.mobile-view .item {
+    padding: 0.75em 1em;
+    min-height: 3.5em;
+  }
+
+  #listing.list.mobile-view .item div:first-of-type {
+    width: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #listing.list.mobile-view .item div:first-of-type i {
+    font-size: 2.5em;
+  }
+
+  #listing.list.mobile-view .item div:first-of-type img {
+    width: 2.5em;
+    height: 2.5em;
+  }
+
+  #listing.list.mobile-view .item div:last-of-type {
+    width: calc(100% - 3em);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  #listing.list.mobile-view .item .name {
+    width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    font-size: 0.95em;
+    line-height: 1.4;
+  }
+
+  #listing.list.mobile-view .item .size {
+    display: inline-block !important;
+    width: auto;
+    color: var(--textSecondary);
+    font-size: 0.8em;
+    line-height: 1.4;
+  }
+
+  #listing.list.mobile-view .item .size::after {
+    content: "\00b7";
+    margin: 0 0.5em;
+    color: var(--textSecondary);
+  }
+
+  #listing.list.mobile-view .item .modified {
+    display: inline-block !important;
+    width: auto;
+    color: var(--textSecondary);
+    font-size: 0.8em;
+    line-height: 1.4;
   }
   #more {
     display: inherit;
@@ -162,10 +261,10 @@
 }
 
 @media (max-width: 450px) {
-  #listing.list .item .modified {
+  #listing.list:not(.mobile-view) .item .modified {
     display: none;
   }
-  #listing.list .item .name {
+  #listing.list:not(.mobile-view) .item .name {
     width: 100%;
   }
 }

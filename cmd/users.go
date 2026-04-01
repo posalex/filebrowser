@@ -82,6 +82,7 @@ func addUserFlags(flags *pflag.FlagSet) {
 	flags.Bool("dateFormat", false, "use date format (true for absolute time, false for relative)")
 	flags.Bool("hideDotfiles", false, "hide dotfiles")
 	flags.Bool("showDirectorySizes", false, "show directory sizes in listings")
+	flags.Bool("mobileView", false, "use touch-optimized mobile layout for listing")
 	flags.String("aceEditorTheme", "", "ace editor's syntax highlighting theme for users")
 }
 
@@ -145,6 +146,8 @@ func getUserDefaults(flags *pflag.FlagSet, defaults *settings.UserDefaults, all 
 			defaults.HideDotfiles, err = flags.GetBool(flag.Name)
 		case "showDirectorySizes":
 			defaults.ShowDirectorySizes, err = flags.GetBool(flag.Name)
+		case "mobileView":
+			defaults.MobileView, err = flags.GetBool(flag.Name)
 		}
 
 		if err != nil {

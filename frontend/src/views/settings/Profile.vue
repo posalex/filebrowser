@@ -23,6 +23,14 @@
             {{ t("settings.showDirectorySizesHelp") }}
           </p>
           <p>
+            <input
+              type="checkbox"
+              name="mobileView"
+              v-model="mobileView"
+            />
+            {{ t("settings.mobileView") }}
+          </p>
+          <p>
             <input type="checkbox" name="singleClick" v-model="singleClick" />
             {{ t("settings.singleClick") }}
           </p>
@@ -135,6 +143,7 @@ const currentPassword = ref<string>("");
 const isCurrentPasswordRequired = ref<boolean>(false);
 const hideDotfiles = ref<boolean>(false);
 const showDirectorySizes = ref<boolean>(false);
+const mobileView = ref<boolean>(false);
 const singleClick = ref<boolean>(false);
 const redirectAfterCopyMove = ref<boolean>(false);
 const dateFormat = ref<boolean>(false);
@@ -161,6 +170,7 @@ onMounted(async () => {
   locale.value = authStore.user.locale;
   hideDotfiles.value = authStore.user.hideDotfiles;
   showDirectorySizes.value = authStore.user.showDirectorySizes;
+  mobileView.value = authStore.user.mobileView;
   singleClick.value = authStore.user.singleClick;
   redirectAfterCopyMove.value = authStore.user.redirectAfterCopyMove;
   dateFormat.value = authStore.user.dateFormat;
@@ -210,6 +220,7 @@ const updateSettings = async (event: Event) => {
       locale: locale.value,
       hideDotfiles: hideDotfiles.value,
       showDirectorySizes: showDirectorySizes.value,
+      mobileView: mobileView.value,
       singleClick: singleClick.value,
       redirectAfterCopyMove: redirectAfterCopyMove.value,
       dateFormat: dateFormat.value,
@@ -220,6 +231,7 @@ const updateSettings = async (event: Event) => {
       "locale",
       "hideDotfiles",
       "showDirectorySizes",
+      "mobileView",
       "singleClick",
       "redirectAfterCopyMove",
       "dateFormat",

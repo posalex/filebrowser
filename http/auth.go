@@ -33,6 +33,7 @@ type userInfo struct {
 	LockPassword          bool              `json:"lockPassword"`
 	HideDotfiles          bool              `json:"hideDotfiles"`
 	ShowDirectorySizes    bool              `json:"showDirectorySizes"`
+	MobileView            bool              `json:"mobileView"`
 	DateFormat            bool              `json:"dateFormat"`
 	Username              string            `json:"username"`
 	AceEditorTheme        string            `json:"aceEditorTheme"`
@@ -216,6 +217,7 @@ func printToken(w http.ResponseWriter, _ *http.Request, d *data, user *users.Use
 			Commands:              user.Commands,
 			HideDotfiles:          user.HideDotfiles,
 			ShowDirectorySizes:    user.ShowDirectorySizes,
+			MobileView:            user.MobileView,
 			DateFormat:            user.DateFormat,
 			Username:              user.Username,
 			AceEditorTheme:        user.AceEditorTheme,

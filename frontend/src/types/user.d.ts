@@ -10,6 +10,7 @@ interface IUser {
   lockPassword: boolean;
   hideDotfiles: boolean;
   showDirectorySizes: boolean;
+  mobileView: boolean;
   singleClick: boolean;
   redirectAfterCopyMove: boolean;
   dateFormat: boolean;
@@ -32,6 +33,7 @@ interface IUserForm {
   lockPassword?: boolean;
   hideDotfiles?: boolean;
   showDirectorySizes?: boolean;
+  mobileView?: boolean;
   singleClick?: boolean;
   redirectAfterCopyMove?: boolean;
   dateFormat?: boolean;

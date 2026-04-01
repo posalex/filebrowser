@@ -170,6 +170,7 @@ func (a *HookAuth) SaveUser() (*users.User, error) {
 			Commands:              a.Settings.Defaults.Commands,
 			DateFormat:            a.Settings.Defaults.DateFormat,
 			HideDotfiles:          a.Settings.Defaults.HideDotfiles,
+		MobileView:            a.Settings.Defaults.MobileView,
 		}
 		u = a.GetUser(d)
 
@@ -237,6 +238,7 @@ func (a *HookAuth) GetUser(d *users.User) *users.User {
 		DateFormat:         a.Fields.GetBoolean("user.dateFormat", d.DateFormat),
 		HideDotfiles:       a.Fields.GetBoolean("user.hideDotfiles", d.HideDotfiles),
 		ShowDirectorySizes: a.Fields.GetBoolean("user.showDirectorySizes", d.ShowDirectorySizes),
+		MobileView:         a.Fields.GetBoolean("user.mobileView", d.MobileView),
 		Perm:               perms,
 		LockPassword:       true,
 	}
@@ -262,6 +264,7 @@ var validHookFields = []string{
 	"user.commands",
 	"user.hideDotfiles",
 	"user.showDirectorySizes",
+	"user.mobileView",
 	"user.perm.admin",
 	"user.perm.execute",
 	"user.perm.create",

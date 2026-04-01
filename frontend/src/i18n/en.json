@@ -263,6 +263,7 @@
     "shareDeleted": "Share deleted!",
     "showDirectorySizes": "Show directory sizes in listings",
     "showDirectorySizesHelp": "Calculating directory sizes can slow down large folders.",
+    "mobileView": "Use touch-optimized mobile layout for file listings",
     "singleClick": "Use single clicks to open files and directories",
     "themes": {
       "default": "System default",
